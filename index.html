@@ -1,0 +1,1682 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A Touch of Blessing Homes Inc. — Real Estate Wholesaling, Philadelphia</title>
+<meta name="description" content="A Touch of Blessing Homes Inc. — Philadelphia-based real estate wholesaling. Cash offers, fast closings, off-market opportunities for investors." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg-0: #08080a;
+    --bg-1: #0e0e10;
+    --bg-2: #141416;
+    --bg-3: #1c1c1f;
+    --line: #2a2a2e;
+    --line-soft: #1f1f23;
+    --text: #ece7dc;
+    --text-dim: #a39d8f;
+    --text-mute: #6b6760;
+    --gold: #c9a961;
+    --gold-bright: #e2c178;
+    --gold-deep: #8a7338;
+    --danger: #d97757;
+    --radius: 2px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg-0); color: var(--text); font-family: 'Inter', system-ui, sans-serif; font-weight: 300; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  body { overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  .serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; letter-spacing: -0.01em; }
+  .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: var(--gold);
+    display: inline-block;
+  }
+
+  .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+  @media (max-width: 640px) { .container { padding: 0 20px; } }
+
+  /* Background grain + vignette */
+  .grain {
+    position: fixed; inset: 0; pointer-events: none; z-index: 1;
+    opacity: 0.5;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.9 0 0 0 0 0.85 0 0 0 0 0.7 0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    mix-blend-mode: overlay;
+  }
+
+  /* === NAV === */
+  nav.top {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    backdrop-filter: blur(14px);
+    background: rgba(8,8,10,0.7);
+    border-bottom: 1px solid var(--line-soft);
+    transition: background 0.3s;
+  }
+  nav.top .inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 32px; max-width: 1240px; margin: 0 auto;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .logo-mark {
+    width: 38px; height: 38px;
+    border: 1px solid var(--gold);
+    display: grid; place-items: center;
+    position: relative;
+  }
+  .logo-mark::before, .logo-mark::after {
+    content: ''; position: absolute; background: var(--gold);
+  }
+  .logo-mark::before { width: 1px; height: 16px; }
+  .logo-mark::after { width: 16px; height: 1px; }
+  .logo-mark span {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold); font-size: 18px; font-style: italic;
+    position: relative; z-index: 2;
+    background: var(--bg-0); padding: 0 4px; line-height: 1;
+  }
+  .logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px; letter-spacing: 0.02em; color: var(--text);
+    line-height: 1.1;
+  }
+  .logo-text small {
+    display: block; font-family: 'Inter', sans-serif;
+    font-size: 9px; letter-spacing: 0.32em; color: var(--text-mute);
+    text-transform: uppercase; margin-top: 3px;
+  }
+  .nav-links { display: flex; align-items: center; gap: 36px; }
+  .nav-links a {
+    font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--text-dim); transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    border: 1px solid var(--gold);
+    color: var(--gold) !important;
+    padding: 10px 22px;
+    font-size: 11px !important;
+    transition: all 0.25s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--bg-0) !important; }
+  @media (max-width: 860px) {
+    .nav-links a:not(.nav-cta) { display: none; }
+    nav.top .inner { padding: 14px 20px; }
+  }
+
+  /* === HERO === */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    padding: 160px 0 100px;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 70% 30%, rgba(201,169,97,0.08), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 20% 80%, rgba(201,169,97,0.04), transparent 60%),
+      linear-gradient(180deg, #0b0b0d 0%, #08080a 100%);
+  }
+  .hero-bg::after {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,169,97,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,169,97,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black, transparent);
+  }
+
+  .hero-grid {
+    position: relative; z-index: 2;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 60px; }
+  }
+
+  .hero h1.serif {
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 0.98;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    margin: 28px 0 32px;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--gold);
+    font-weight: 400;
+  }
+  .hero .lede {
+    font-size: 17px;
+    color: var(--text-dim);
+    max-width: 520px;
+    margin-bottom: 44px;
+    line-height: 1.7;
+  }
+
+  .hero-cta-row { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--bg-0);
+    padding: 16px 32px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: 1px solid var(--gold);
+    transition: all 0.25s;
+    display: inline-flex; align-items: center; gap: 12px;
+  }
+  .btn-primary:hover { background: var(--gold-bright); border-color: var(--gold-bright); transform: translateY(-1px); }
+  .btn-ghost {
+    border: 1px solid var(--line);
+    color: var(--text);
+    padding: 16px 28px;
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    cursor: pointer; background: transparent;
+    transition: all 0.25s;
+    display: inline-flex; align-items: center; gap: 12px;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* hero-side card stack */
+  .hero-side {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    max-width: 460px;
+    margin-left: auto;
+  }
+  .hero-card {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, #1a1a1d, #0e0e10);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .hero-card.back {
+    transform: translate(20px, 20px);
+    background: linear-gradient(160deg, #14140f, #0a0a08);
+    border-color: rgba(201,169,97,0.2);
+  }
+  .hero-card .label {
+    position: absolute; top: 24px; left: 24px;
+    font-size: 10px; letter-spacing: 0.28em; color: var(--gold);
+    text-transform: uppercase;
+  }
+  .hero-card .placeholder {
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(135deg, rgba(201,169,97,0.06) 0 1px, transparent 1px 14px);
+    display: grid; place-items: center;
+  }
+  .hero-card .placeholder-text {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px; color: var(--text-mute);
+    letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .hero-card .meta {
+    position: absolute; bottom: 24px; left: 24px; right: 24px;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    gap: 16px;
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+  }
+  .hero-card .meta strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 500; color: var(--text);
+    display: block; line-height: 1;
+  }
+  .hero-card .meta span {
+    font-size: 10px; color: var(--text-mute);
+    letter-spacing: 0.16em; text-transform: uppercase;
+  }
+  .hero-card .meta .price {
+    color: var(--gold); font-size: 13px; font-weight: 500;
+    letter-spacing: 0.1em;
+  }
+
+  /* === MARQUEE === */
+  .marquee {
+    border-top: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+    background: var(--bg-1);
+    overflow: hidden;
+    padding: 24px 0;
+    position: relative; z-index: 2;
+  }
+  .marquee-track {
+    display: flex; gap: 64px; align-items: center;
+    animation: scroll 38s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+  }
+  .marquee-track span {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--text-dim);
+  }
+  .marquee-track i {
+    font-style: normal; color: var(--gold); font-size: 8px;
+    transform: translateY(-4px);
+  }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* === SECTION === */
+  section { position: relative; z-index: 2; }
+  .section-pad { padding: 140px 0; }
+  @media (max-width: 768px) { .section-pad { padding: 90px 0; } }
+
+  .section-head {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    margin-bottom: 80px;
+    align-items: end;
+  }
+  @media (max-width: 860px) {
+    .section-head { grid-template-columns: 1fr; gap: 24px; margin-bottom: 56px; }
+  }
+  .section-head h2 {
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.05;
+    font-weight: 400;
+  }
+  .section-head h2 em { font-style: italic; color: var(--gold); }
+  .section-head p {
+    color: var(--text-dim); font-size: 16px;
+    max-width: 520px; line-height: 1.7;
+  }
+
+  /* === ABOUT === */
+  .about { background: var(--bg-0); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+  @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; gap: 56px; } }
+  .about-visual {
+    aspect-ratio: 4/5;
+    background: linear-gradient(160deg, #1a1a1d, #0e0e10);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .about-visual::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(45deg, rgba(201,169,97,0.05) 0 1px, transparent 1px 16px);
+  }
+  .about-visual .corner {
+    position: absolute; width: 60px; height: 60px;
+    border: 1px solid var(--gold);
+  }
+  .about-visual .corner.tl { top: 20px; left: 20px; border-right: none; border-bottom: none; }
+  .about-visual .corner.br { bottom: 20px; right: 20px; border-left: none; border-top: none; }
+  .about-visual .placeholder-text {
+    position: absolute; bottom: 32px; left: 32px;
+    font-family: ui-monospace, monospace;
+    font-size: 10px; color: var(--text-mute);
+    letter-spacing: 0.18em; text-transform: uppercase;
+  }
+  .about-visual .stamp {
+    position: absolute; top: 40px; right: 40px;
+    width: 110px; height: 110px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: grid; place-items: center;
+    text-align: center;
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .about-visual .stamp small {
+    display: block; font-size: 9px;
+    letter-spacing: 0.24em; text-transform: uppercase;
+    font-family: 'Inter', sans-serif;
+    margin-top: 4px; color: var(--gold);
+  }
+  .about-visual .stamp big { font-size: 28px; font-style: italic; line-height: 1; display: block; }
+
+  .about h2 {
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.06;
+    margin: 24px 0 32px;
+  }
+  .about h2 em { color: var(--gold); font-style: italic; }
+  .about p {
+    color: var(--text-dim); font-size: 16px;
+    line-height: 1.8; margin-bottom: 22px;
+  }
+  .about-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+    border-top: 1px solid var(--line);
+    padding-top: 36px;
+  }
+  .about-stats .stat .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px; color: var(--gold);
+    line-height: 1; font-weight: 400;
+  }
+  .about-stats .stat .num em { font-style: italic; }
+  .about-stats .stat .lbl {
+    font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--text-mute);
+    margin-top: 10px;
+  }
+
+  /* === SERVICES === */
+  .services { background: var(--bg-1); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+  @media (max-width: 860px) { .service-grid { grid-template-columns: 1fr; } }
+  .service {
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 48px 40px 56px;
+    position: relative;
+    transition: background 0.3s;
+    min-height: 320px;
+    display: flex; flex-direction: column;
+  }
+  .service:hover { background: var(--bg-2); }
+  .service .num {
+    font-family: ui-monospace, monospace;
+    font-size: 11px; color: var(--gold);
+    letter-spacing: 0.18em;
+    margin-bottom: 32px;
+  }
+  .service h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px; font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+  .service h3 em { color: var(--gold); font-style: italic; }
+  .service p {
+    color: var(--text-dim);
+    font-size: 14px; line-height: 1.7;
+    flex-grow: 1;
+  }
+  .service .arrow {
+    margin-top: 32px;
+    width: 40px; height: 40px;
+    border: 1px solid var(--line);
+    display: grid; place-items: center;
+    color: var(--text-dim);
+    transition: all 0.25s;
+  }
+  .service:hover .arrow { border-color: var(--gold); color: var(--gold); transform: translateX(6px); }
+
+  /* === PROCESS / BENEFITS strip === */
+  .benefits {
+    background: var(--bg-0);
+  }
+  .benefits-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 860px) { .benefits-list { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .benefits-list { grid-template-columns: 1fr; } }
+  .benefit {
+    padding: 36px 28px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .benefit:last-child { border-right: none; }
+  .benefit .icon {
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    display: grid; place-items: center;
+    color: var(--gold);
+    margin-bottom: 24px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+  }
+  .benefit h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .benefit p {
+    color: var(--text-dim); font-size: 13px; line-height: 1.6;
+  }
+
+  /* === CONTACT === */
+  .contact { background: var(--bg-1); border-top: 1px solid var(--line-soft); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+  @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; gap: 48px; } }
+  .contact h2 {
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.05; margin: 24px 0 28px;
+  }
+  .contact h2 em { color: var(--gold); font-style: italic; }
+  .contact-lede {
+    color: var(--text-dim); font-size: 16px; line-height: 1.7;
+    margin-bottom: 40px;
+  }
+  .contact-note {
+    border: 1px solid var(--line);
+    background: var(--bg-2);
+    padding: 22px 24px;
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .contact-note .badge {
+    color: var(--gold); font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 22px; line-height: 1;
+    flex-shrink: 0;
+  }
+  .contact-note p {
+    font-size: 13px; color: var(--text-dim); line-height: 1.6;
+  }
+  .contact-note p strong { color: var(--text); font-weight: 500; }
+
+  .contact-cards {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  @media (max-width: 480px) { .contact-cards { grid-template-columns: 1fr; } }
+  .ccard {
+    background: var(--bg-1);
+    padding: 28px 24px;
+  }
+  .ccard.full { grid-column: 1 / -1; }
+  .ccard .label {
+    font-size: 10px; letter-spacing: 0.24em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .ccard .value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; line-height: 1.3;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .ccard .value a:hover { color: var(--gold); }
+  .ccard .sub {
+    font-size: 12px; color: var(--text-mute);
+    margin-top: 6px;
+    letter-spacing: 0.04em;
+  }
+
+  /* === FOOTER === */
+  footer {
+    background: var(--bg-0);
+    border-top: 1px solid var(--line);
+    padding: 80px 0 32px;
+    position: relative; z-index: 2;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  @media (max-width: 860px) {
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+  @media (max-width: 480px) {
+    .footer-top { grid-template-columns: 1fr; }
+  }
+  .footer-brand .tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 18px;
+    color: var(--text-dim);
+    margin: 20px 0 24px;
+    max-width: 320px; line-height: 1.5;
+  }
+  .footer-brand .addr {
+    font-size: 13px; color: var(--text-mute); line-height: 1.7;
+  }
+  .footer-col h5 {
+    font-size: 10px; letter-spacing: 0.24em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 20px; font-weight: 500;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 12px; }
+  .footer-col a {
+    font-size: 13px; color: var(--text-dim);
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--gold); }
+  .footer-bottom {
+    padding-top: 32px;
+    display: flex; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+    font-size: 11px;
+    color: var(--text-mute);
+    letter-spacing: 0.06em;
+  }
+  .footer-bottom a:hover { color: var(--gold); }
+  .footer-bottom-links { display: flex; gap: 28px; flex-wrap: wrap; }
+
+  /* === CHAT WIDGET === */
+  .chat-launcher {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--bg-0);
+    display: grid; place-items: center;
+    cursor: pointer;
+    z-index: 90;
+    box-shadow: 0 12px 40px rgba(201,169,97,0.3), 0 0 0 0 rgba(201,169,97,0.5);
+    transition: transform 0.25s, box-shadow 0.25s;
+    border: none;
+    animation: pulse 2.4s ease-out infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 12px 40px rgba(201,169,97,0.3), 0 0 0 0 rgba(201,169,97,0.45); }
+    70% { box-shadow: 0 12px 40px rgba(201,169,97,0.3), 0 0 0 18px rgba(201,169,97,0); }
+    100% { box-shadow: 0 12px 40px rgba(201,169,97,0.3), 0 0 0 0 rgba(201,169,97,0); }
+  }
+  .chat-launcher:hover { transform: scale(1.06); }
+  .chat-launcher.hidden { transform: scale(0); pointer-events: none; }
+  .chat-launcher svg { width: 26px; height: 26px; }
+
+  .chat-panel {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    width: 380px; max-width: calc(100vw - 32px);
+    height: 580px; max-height: calc(100vh - 56px);
+    background: var(--bg-1);
+    border: 1px solid var(--line);
+    display: flex; flex-direction: column;
+    z-index: 95;
+    transform: translateY(20px) scale(0.96);
+    opacity: 0; pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  }
+  .chat-panel.open {
+    transform: translateY(0) scale(1);
+    opacity: 1; pointer-events: auto;
+  }
+  @media (max-width: 480px) {
+    .chat-panel { bottom: 0; right: 0; width: 100%; max-width: 100%; height: 100vh; max-height: 100vh; }
+  }
+
+  .chat-head {
+    background: linear-gradient(160deg, #1a1813, #0e0e10);
+    border-bottom: 1px solid var(--line);
+    padding: 20px 22px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .chat-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--bg-0);
+    display: grid; place-items: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 22px;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .chat-avatar::after {
+    content: ''; position: absolute;
+    bottom: 0; right: 0;
+    width: 12px; height: 12px;
+    background: #4ade80; border-radius: 50%;
+    border: 2px solid var(--bg-1);
+  }
+  .chat-head-text { flex: 1; }
+  .chat-head-text strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px; font-weight: 500;
+    display: block; line-height: 1.1;
+  }
+  .chat-head-text small {
+    font-size: 11px; color: var(--text-mute);
+    letter-spacing: 0.04em;
+  }
+  .chat-close {
+    background: transparent; border: none;
+    color: var(--text-dim); cursor: pointer;
+    padding: 4px; width: 28px; height: 28px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    transition: all 0.2s;
+  }
+  .chat-close:hover { background: var(--bg-3); color: var(--text); }
+
+  .chat-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px 22px;
+    display: flex; flex-direction: column; gap: 14px;
+    background: var(--bg-1);
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+  .chat-body::-webkit-scrollbar { width: 6px; }
+  .chat-body::-webkit-scrollbar-thumb { background: var(--line); }
+
+  .msg {
+    max-width: 82%;
+    padding: 12px 16px;
+    font-size: 14px; line-height: 1.5;
+    animation: msgIn 0.3s ease-out;
+  }
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .msg.bot {
+    background: var(--bg-2);
+    border: 1px solid var(--line-soft);
+    color: var(--text);
+    align-self: flex-start;
+    border-radius: 2px 14px 14px 14px;
+  }
+  .msg.user {
+    background: var(--gold);
+    color: var(--bg-0);
+    align-self: flex-end;
+    border-radius: 14px 2px 14px 14px;
+    font-weight: 400;
+  }
+  .msg.system {
+    background: transparent;
+    color: var(--text-mute);
+    font-size: 11px;
+    text-align: center;
+    align-self: center;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 0;
+    max-width: 100%;
+  }
+
+  .quick-replies {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    align-self: flex-start; max-width: 100%;
+    margin-top: -4px;
+  }
+  .quick-replies button {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--text-dim);
+    padding: 8px 14px;
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
+    border-radius: 18px;
+    transition: all 0.2s;
+  }
+  .quick-replies button:hover {
+    border-color: var(--gold); color: var(--gold);
+  }
+
+  .typing {
+    display: inline-flex; gap: 4px; padding: 14px 18px;
+  }
+  .typing span {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--text-mute);
+    animation: bounce 1.2s infinite;
+  }
+  .typing span:nth-child(2) { animation-delay: 0.15s; }
+  .typing span:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-6px); opacity: 1; }
+  }
+
+  /* Consent block (the disclaimer the user explicitly required) */
+  .consent-block {
+    background: var(--bg-2);
+    border: 1px solid var(--gold-deep);
+    padding: 16px;
+    border-radius: 4px;
+    align-self: flex-start;
+    max-width: 95%;
+    font-size: 11.5px;
+    color: var(--text-dim);
+    line-height: 1.55;
+  }
+  .consent-block .consent-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .consent-block p { margin-bottom: 8px; }
+  .consent-block a { color: var(--gold); text-decoration: underline; }
+  .consent-checkbox {
+    display: flex; gap: 10px;
+    align-items: flex-start;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    cursor: pointer;
+  }
+  .consent-checkbox input {
+    margin-top: 2px; flex-shrink: 0;
+    accent-color: var(--gold);
+    width: 14px; height: 14px;
+  }
+  .consent-checkbox span { font-size: 11.5px; color: var(--text); }
+
+  .chat-input-row {
+    border-top: 1px solid var(--line);
+    padding: 14px 16px;
+    background: var(--bg-2);
+    display: flex; gap: 10px;
+    align-items: center;
+  }
+  .chat-input-row input {
+    flex: 1;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--text);
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    border-radius: 2px;
+    transition: border 0.2s;
+  }
+  .chat-input-row input:focus { border-color: var(--gold); }
+  .chat-input-row input:disabled { opacity: 0.5; cursor: not-allowed; }
+  .chat-input-row button {
+    background: var(--gold);
+    color: var(--bg-0);
+    border: none;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: all 0.2s;
+    display: grid; place-items: center;
+  }
+  .chat-input-row button:hover:not(:disabled) { background: var(--gold-bright); }
+  .chat-input-row button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .chat-input-row button svg { width: 18px; height: 18px; }
+  .chat-foot {
+    text-align: center;
+    font-size: 9.5px;
+    color: var(--text-mute);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 8px;
+    background: var(--bg-2);
+    border-top: 1px solid var(--line-soft);
+  }
+
+  /* === MODAL (privacy / tos) === */
+  .modal-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(8px);
+    z-index: 200;
+    display: none;
+    align-items: center; justify-content: center;
+    padding: 32px 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--bg-1);
+    border: 1px solid var(--line);
+    max-width: 760px; width: 100%;
+    max-height: 90vh;
+    display: flex; flex-direction: column;
+    animation: modalIn 0.3s ease-out;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .modal-head {
+    padding: 24px 36px;
+    border-bottom: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(160deg, #1a1813, #0e0e10);
+  }
+  .modal-head h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 500;
+  }
+  .modal-head h3 em { font-style: italic; color: var(--gold); }
+  .modal-body {
+    overflow-y: auto;
+    padding: 32px 36px;
+    flex: 1;
+  }
+  @media (max-width: 600px) {
+    .modal-head, .modal-body { padding-left: 24px; padding-right: 24px; }
+  }
+  .modal-body h4 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold);
+    font-size: 20px; font-weight: 500;
+    margin: 32px 0 12px;
+    letter-spacing: 0;
+  }
+  .modal-body h4:first-child { margin-top: 0; }
+  .modal-body p, .modal-body li {
+    color: var(--text-dim); font-size: 14px; line-height: 1.7;
+    margin-bottom: 12px;
+  }
+  .modal-body ul { padding-left: 22px; }
+  .modal-body strong { color: var(--text); font-weight: 500; }
+  .modal-body .effective {
+    font-size: 11px;
+    color: var(--text-mute);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  /* small util */
+  .reveal { opacity: 0; transform: translateY(24px); transition: all 0.9s cubic-bezier(0.2,0.9,0.3,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<!-- ========== NAV ========== -->
+<nav class="top">
+  <div class="inner">
+    <a href="#top" class="logo" aria-label="A Touch of Blessing Homes">
+      <div class="logo-mark"><span>A</span></div>
+      <div class="logo-text">
+        A Touch of Blessing
+        <small>Homes Inc. · Philadelphia</small>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+      <a href="#" class="nav-cta" id="navChatBtn">Start Chat</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<header class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="container hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">Philadelphia · Est. Real Estate Wholesalers</span>
+      <h1 class="serif">Distinct properties.<br />A <em>discreet</em> path<br />to the right deal.</h1>
+      <p class="lede">A Touch of Blessing Homes Inc. connects motivated sellers with serious investors across Philadelphia and the surrounding tri-state. We source off-market opportunities, present cash offers, and close on the seller's timeline — quietly, professionally, and with intention.</p>
+      <div class="hero-cta-row">
+        <button class="btn-primary" id="heroChatBtn">
+          Start a Conversation
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+        <a href="#services" class="btn-ghost">Our Services</a>
+      </div>
+    </div>
+
+    <div class="hero-side reveal">
+      <div class="hero-card back">
+        <span class="label">Off-Market · 02</span>
+        <div class="placeholder"><span class="placeholder-text">Property Photo</span></div>
+        <div class="meta">
+          <div>
+            <strong>North Philadelphia</strong>
+            <span>Single Family · 3BR</span>
+          </div>
+          <div class="price">CASH OFFER</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <span class="label">Featured · 01</span>
+        <div class="placeholder"><span class="placeholder-text">Property Photo</span></div>
+        <div class="meta">
+          <div>
+            <strong>Cecil B. Moore</strong>
+            <span>Multi-Family · 4U</span>
+          </div>
+          <div class="price">UNDER CONTRACT</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ========== MARQUEE ========== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Cash Offers</span><i>◆</i>
+    <span>Off-Market Listings</span><i>◆</i>
+    <span>Fast Closings</span><i>◆</i>
+    <span>No Repairs Needed</span><i>◆</i>
+    <span>Investor Network</span><i>◆</i>
+    <span>Discreet Transactions</span><i>◆</i>
+    <span>Philadelphia · Tri-State</span><i>◆</i>
+    <span>Cash Offers</span><i>◆</i>
+    <span>Off-Market Listings</span><i>◆</i>
+    <span>Fast Closings</span><i>◆</i>
+    <span>No Repairs Needed</span><i>◆</i>
+    <span>Investor Network</span><i>◆</i>
+    <span>Discreet Transactions</span><i>◆</i>
+    <span>Philadelphia · Tri-State</span><i>◆</i>
+  </div>
+</div>
+
+<!-- ========== ABOUT ========== -->
+<section class="about section-pad" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="corner tl"></div>
+        <div class="corner br"></div>
+        <div class="stamp">
+          <div>
+            <big>est.</big>
+            <small>Philadelphia</small>
+          </div>
+        </div>
+        <span class="placeholder-text">Team / Founder Photograph</span>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">About the firm</span>
+        <h2 class="serif">A measured approach to <em>real estate.</em></h2>
+        <p>A Touch of Blessing Homes Inc. is a Philadelphia-based real estate wholesaling company. We work directly with homeowners who need a clear, dependable path forward — and we connect those properties with a vetted network of cash buyers and investors.</p>
+        <p>Whether a property is inherited, distressed, tied up in probate, or simply ready for a new chapter, we offer a private, judgment-free way to transact. No listings. No showings. No repairs. Just a fair conversation and a clear next step.</p>
+        <div class="about-stats">
+          <div class="stat"><div class="num">100<em>%</em></div><div class="lbl">Cash Offers</div></div>
+          <div class="stat"><div class="num">7<em>d</em></div><div class="lbl">Avg. Closing</div></div>
+          <div class="stat"><div class="num">$0</div><div class="lbl">Repair Costs</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SERVICES ========== -->
+<section class="services section-pad" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">What we offer</span>
+        <h2 class="serif">Three ways we <em>work.</em></h2>
+      </div>
+      <p>We tailor the engagement to the property and the people. Every situation is handled directly by a principal — no call centers, no cold transfers, no pressure tactics.</p>
+    </div>
+
+    <div class="service-grid">
+      <div class="service reveal">
+        <div class="num">01 / Sellers</div>
+        <h3>Direct cash <em>offers</em><br />on your home.</h3>
+        <p>If you're considering selling, we'll review your property and present a fair, no-obligation cash offer. No agent commissions, no inspection contingencies, no buyers backing out. We close on your schedule — whether that's seven days or seven months.</p>
+        <div class="arrow">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </div>
+      </div>
+
+      <div class="service reveal">
+        <div class="num">02 / Investors</div>
+        <h3>Curated <em>off-market</em><br />opportunities.</h3>
+        <p>For active investors and rehab buyers, we surface deals before they ever hit the MLS. Single-family, multi-family, mixed-use, vacant land — across Philadelphia, Camden, and the surrounding tri-state market.</p>
+        <div class="arrow">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </div>
+      </div>
+
+      <div class="service reveal">
+        <div class="num">03 / Partnerships</div>
+        <h3>Joint ventures &amp;<br /><em>referral</em> partnerships.</h3>
+        <p>We collaborate with attorneys, agents, contractors, and property managers who encounter homeowners in transition. Structured referral arrangements, transparent disposition fees, and a shared commitment to doing right by the seller.</p>
+        <div class="arrow">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BENEFITS ========== -->
+<section class="benefits section-pad">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Why it works</span>
+        <h2 class="serif">Built for <em>discretion.</em></h2>
+      </div>
+      <p>Our process is intentionally quiet. The result is faster decisions, cleaner closings, and a transaction that respects your time and your privacy.</p>
+    </div>
+
+    <div class="benefits-list reveal">
+      <div class="benefit">
+        <div class="icon">i</div>
+        <h4>No Listings</h4>
+        <p>Your property stays off the public market. No yard signs, no neighbors asking questions, no online listings.</p>
+      </div>
+      <div class="benefit">
+        <div class="icon">ii</div>
+        <h4>No Repairs</h4>
+        <p>We purchase as-is. Roof, plumbing, foundation, cleanout — none of it is your problem to solve.</p>
+      </div>
+      <div class="benefit">
+        <div class="icon">iii</div>
+        <h4>No Commissions</h4>
+        <p>No 6% agent fees. No closing-cost surprises. The number we offer is the number you keep.</p>
+      </div>
+      <div class="benefit">
+        <div class="icon">iv</div>
+        <h4>Your Timeline</h4>
+        <p>Close in a week, a month, or after the holidays. We move at the pace that's right for you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section class="contact section-pad" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal">
+        <span class="eyebrow">Reach the office</span>
+        <h2 class="serif">Speak with a <em>principal.</em></h2>
+        <p class="contact-lede">For sellers, investors, and partners — call, write, or stop by. Every inquiry is handled personally, typically within one business day.</p>
+
+        <div class="contact-note">
+          <div class="badge">i</div>
+          <p><strong>A note on contact methods.</strong> We do not accept phone numbers through web forms. To opt in to text-message updates from A Touch of Blessing Homes Inc., please use the chat widget in the corner of this page — it carries the required SMS consent disclosures.</p>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="contact-cards">
+          <div class="ccard full">
+            <div class="label">Office</div>
+            <div class="value">A Touch of Blessing Homes Inc.</div>
+            <div class="sub">Real Estate Wholesaling · Philadelphia, PA</div>
+          </div>
+          <div class="ccard full">
+            <div class="label">Address</div>
+            <div class="value">2318 Cecil B. Moore Ave<br />Philadelphia, PA 19121</div>
+          </div>
+          <div class="ccard">
+            <div class="label">Phone</div>
+            <div class="value"><a href="tel:+18447086824">(844) 708-6824</a></div>
+            <div class="sub">Mon – Fri · 9a – 6p ET</div>
+          </div>
+          <div class="ccard">
+            <div class="label">Email</div>
+            <div class="value"><a href="mailto:info@atouchofblessing.com">info@<br/>atouchofblessing.com</a></div>
+            <div class="sub">24-hour response</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-mark"><span>A</span></div>
+          <div class="logo-text">
+            A Touch of Blessing
+            <small>Homes Inc.</small>
+          </div>
+        </div>
+        <p class="tagline">A measured, discreet approach to Philadelphia real estate.</p>
+        <p class="addr">
+          2318 Cecil B. Moore Ave<br />
+          Philadelphia, PA 19121<br />
+          (844) 708-6824
+        </p>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Cash Offers</a></li>
+          <li><a href="#services">Investor Deals</a></li>
+          <li><a href="#services">Referral Program</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="#" data-modal="privacy">Privacy Policy</a></li>
+          <li><a href="#" data-modal="tos">Terms of Service</a></li>
+          <li><a href="#" data-modal="sms">SMS Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 A Touch of Blessing Homes Inc. All rights reserved.</div>
+      <div class="footer-bottom-links">
+        <a href="#" data-modal="privacy">Privacy</a>
+        <a href="#" data-modal="tos">Terms</a>
+        <a href="#" data-modal="sms">SMS Disclosure</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ========== CHAT LAUNCHER ========== -->
+<button class="chat-launcher" id="chatLauncher" aria-label="Open chat">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+  </svg>
+</button>
+
+<!-- ========== CHAT PANEL ========== -->
+<aside class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat with A Touch of Blessing Homes">
+  <div class="chat-head">
+    <div class="chat-avatar">A</div>
+    <div class="chat-head-text">
+      <strong>A Touch of Blessing</strong>
+      <small>● Online · We typically reply in minutes</small>
+    </div>
+    <button class="chat-close" id="chatClose" aria-label="Close chat">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <div class="chat-body" id="chatBody">
+    <!-- messages injected by JS -->
+  </div>
+
+  <div class="chat-input-row">
+    <input
+      type="text"
+      id="chatInput"
+      placeholder="Type your message…"
+      autocomplete="off"
+      disabled
+    />
+    <button id="chatSend" aria-label="Send" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+    </button>
+  </div>
+  <div class="chat-foot">Secure · TCPA Compliant · A2P 10DLC Registered</div>
+</aside>
+
+<!-- ========== MODALS ========== -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">Privacy <em>Policy</em></h3>
+      <button class="chat-close" id="modalClose" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ========== HIDDEN MODAL CONTENT ========== -->
+<template id="content-privacy">
+  <div class="effective">Effective Date: January 1, 2026</div>
+
+  <h4>Overview</h4>
+  <p>A Touch of Blessing Homes Inc. ("we," "us," or "our") respects your privacy. This Privacy Policy describes the information we collect, how we use it, and the rights you have over that information. It applies to interactions with our website, our chat widget, and our SMS/text-messaging program.</p>
+
+  <h4>Information We Collect</h4>
+  <ul>
+    <li><strong>Information you provide directly</strong> through our chat widget, including your name, mobile phone number, email address, and any details about a property or inquiry you choose to share.</li>
+    <li><strong>Communications data</strong>, including the content and timestamps of messages you exchange with us by chat, SMS, email, or phone.</li>
+    <li><strong>Technical data</strong>, including IP address, browser type, device information, and pages viewed, collected via standard server logs and cookies.</li>
+  </ul>
+
+  <h4>How We Use SMS / Text-Message Data</h4>
+  <p>If you opt in to our SMS program through the chat widget on this website, your mobile number is used <strong>only</strong> to:</p>
+  <ul>
+    <li>Respond to questions you have submitted to us;</li>
+    <li>Send you property-related updates, offer information, appointment reminders, and follow-ups directly related to your inquiry;</li>
+    <li>Process keyword commands such as STOP, HELP, and START.</li>
+  </ul>
+  <p><strong>We will never sell, rent, share, or otherwise transfer your mobile phone number or SMS opt-in data to any third party or affiliate for their marketing purposes.</strong> Mobile information will not be shared with third parties for promotional or marketing purposes.</p>
+
+  <h4>How to Opt Out</h4>
+  <p>You may opt out of SMS messages at any time by replying <strong>STOP</strong> to any message you receive from us. You will receive a single confirmation message and no further messages will be sent. To resume messaging, reply <strong>START</strong>. For assistance, reply <strong>HELP</strong> or contact us using the information below.</p>
+
+  <h4>Data Retention &amp; Security</h4>
+  <p>We retain personal information only for as long as necessary to fulfill the purposes described in this policy or to comply with our legal and recordkeeping obligations. We use commercially reasonable administrative, technical, and physical safeguards to protect your information.</p>
+
+  <h4>Your Rights</h4>
+  <p>You may request access to, correction of, or deletion of personal information we hold about you by contacting us at the address below. We will respond within a reasonable timeframe in accordance with applicable law.</p>
+
+  <h4>Contact</h4>
+  <p>
+    A Touch of Blessing Homes Inc.<br />
+    2318 Cecil B. Moore Ave, Philadelphia, PA 19121<br />
+    Phone: (844) 708-6824<br />
+    Email: privacy@atouchofblessing.com
+  </p>
+</template>
+
+<template id="content-tos">
+  <div class="effective">Effective Date: January 1, 2026</div>
+
+  <h4>Acceptance of Terms</h4>
+  <p>By accessing this website or interacting with A Touch of Blessing Homes Inc. through our chat widget, SMS program, email, or phone, you agree to these Terms of Service. If you do not agree, please discontinue use of these services.</p>
+
+  <h4>SMS Program Description</h4>
+  <p>A Touch of Blessing Homes Inc. operates an SMS/text-messaging program for the limited purpose of communicating with prospective sellers, investors, and partners who have submitted an inquiry through our chat widget. The program provides:</p>
+  <ul>
+    <li>Direct responses to questions you submit;</li>
+    <li>Property offer information and updates;</li>
+    <li>Appointment scheduling, reminders, and confirmations;</li>
+    <li>Document and contract follow-ups related to your inquiry.</li>
+  </ul>
+
+  <h4>Message Frequency</h4>
+  <p><strong>Message frequency varies</strong> based on the nature of your inquiry and your conversation with us. You may typically expect between 2 and 8 messages per month, though active deal communications may temporarily exceed this volume.</p>
+
+  <h4>Carrier &amp; Cost Disclaimer</h4>
+  <p><strong>Message and data rates may apply.</strong> Your wireless carrier may charge fees for sending or receiving text messages, especially if you do not have a messaging plan or are roaming. A Touch of Blessing Homes Inc. is not responsible for any such charges. Carriers are not liable for delayed or undelivered messages.</p>
+
+  <h4>STOP &amp; HELP Keywords</h4>
+  <p>You can cancel the SMS service at any time. Reply <strong>STOP</strong> to any message and you will be unsubscribed; you will receive one final confirmation message and no further messages will be sent. If you would like to rejoin, reply <strong>START</strong>.</p>
+  <p>If you need assistance at any time, reply <strong>HELP</strong> for support information, or contact us directly at (844) 708-6824 or support@atouchofblessing.com.</p>
+
+  <h4>Eligibility</h4>
+  <p>The SMS program is available to mobile subscribers in the United States who are at least 18 years of age and the authorized account holder of the mobile number provided. By opting in, you represent that you meet these requirements.</p>
+
+  <h4>Disclaimers</h4>
+  <p>All communications are intended solely for general informational purposes and do not constitute legal, financial, or real-estate advice. Property offers are subject to inspection, title review, and final agreement. Nothing in an SMS message constitutes a binding contract between you and A Touch of Blessing Homes Inc.</p>
+
+  <h4>Changes to These Terms</h4>
+  <p>We may update these Terms of Service from time to time. Material changes will be posted on this page with a new effective date.</p>
+
+  <h4>Contact</h4>
+  <p>
+    A Touch of Blessing Homes Inc.<br />
+    2318 Cecil B. Moore Ave, Philadelphia, PA 19121<br />
+    Phone: (844) 708-6824<br />
+    Email: support@atouchofblessing.com
+  </p>
+</template>
+
+<template id="content-sms">
+  <div class="effective">SMS Terms &amp; Conditions · A2P 10DLC Compliant</div>
+
+  <h4>Program Name</h4>
+  <p><strong>A Touch of Blessing Homes Inc. — Customer Communications</strong></p>
+
+  <h4>Full Consent Disclosure</h4>
+  <p>By submitting your information through our chat widget, you consent to receive SMS messages from A Touch of Blessing Homes Inc. at the number provided. <strong>Message &amp; data rates may apply. Message frequency varies. Reply STOP to opt out. Reply HELP for help.</strong></p>
+
+  <h4>What You Can Expect</h4>
+  <ul>
+    <li><strong>Message types:</strong> conversational replies to your inquiry, property offer details, appointment confirmations, contract and document follow-ups.</li>
+    <li><strong>Frequency:</strong> approximately 2 – 8 messages per month, depending on the activity of your conversation.</li>
+    <li><strong>Cost:</strong> standard message and data rates from your carrier may apply. Our service does not charge a separate fee.</li>
+  </ul>
+
+  <h4>Opting Out</h4>
+  <p>Text <strong>STOP</strong> at any time to any message you receive from us. You will receive one final confirmation, after which no further messages will be sent.</p>
+
+  <h4>Help</h4>
+  <p>Text <strong>HELP</strong> at any time for support. You may also reach us at (844) 708-6824 or support@atouchofblessing.com.</p>
+
+  <h4>Privacy</h4>
+  <p>We do not sell or share your mobile number or opt-in data with third parties for marketing purposes. See our <a href="#" data-modal="privacy">Privacy Policy</a> for full details.</p>
+
+  <h4>Carrier Disclaimer</h4>
+  <p>Wireless carriers (including AT&amp;T, T-Mobile, Verizon, and others) are not liable for delayed or undelivered messages.</p>
+
+  <h4>Contact</h4>
+  <p>
+    A Touch of Blessing Homes Inc.<br />
+    2318 Cecil B. Moore Ave, Philadelphia, PA 19121<br />
+    (844) 708-6824 · support@atouchofblessing.com
+  </p>
+</template>
+
+<script>
+/* ===========================================================
+   CHAT — guided conversation with mandatory SMS consent.
+   The ONLY place a phone number can be submitted on this site.
+=========================================================== */
+
+const chatLauncher = document.getElementById('chatLauncher');
+const chatPanel    = document.getElementById('chatPanel');
+const chatClose    = document.getElementById('chatClose');
+const chatBody     = document.getElementById('chatBody');
+const chatInput    = document.getElementById('chatInput');
+const chatSend     = document.getElementById('chatSend');
+const heroChatBtn  = document.getElementById('heroChatBtn');
+const navChatBtn   = document.getElementById('navChatBtn');
+
+let chatStarted = false;
+let chatState = {
+  step: 'idle',           // idle → name → role → property → consent → phone → done
+  name: '',
+  role: '',
+  property: '',
+  phone: '',
+  consent: false,
+};
+
+function openChat() {
+  chatPanel.classList.add('open');
+  chatLauncher.classList.add('hidden');
+  if (!chatStarted) {
+    chatStarted = true;
+    setTimeout(startConversation, 300);
+  }
+}
+function closeChat() {
+  chatPanel.classList.remove('open');
+  chatLauncher.classList.remove('hidden');
+}
+
+chatLauncher.addEventListener('click', openChat);
+chatClose.addEventListener('click', closeChat);
+heroChatBtn.addEventListener('click', openChat);
+navChatBtn.addEventListener('click', (e) => { e.preventDefault(); openChat(); });
+
+function pushMsg(html, who = 'bot', delay = 0) {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'msg ' + who;
+      el.innerHTML = html;
+      chatBody.appendChild(el);
+      chatBody.scrollTop = chatBody.scrollHeight;
+      resolve(el);
+    }, delay);
+  });
+}
+function pushSystem(text, delay = 0) {
+  return pushMsg(text, 'system', delay);
+}
+async function pushTyping(ms = 900) {
+  const el = document.createElement('div');
+  el.className = 'msg bot';
+  el.innerHTML = '<div class="typing"><span></span><span></span><span></span></div>';
+  chatBody.appendChild(el);
+  chatBody.scrollTop = chatBody.scrollHeight;
+  await new Promise(r => setTimeout(r, ms));
+  el.remove();
+}
+function pushQuickReplies(options, onPick) {
+  const wrap = document.createElement('div');
+  wrap.className = 'quick-replies';
+  options.forEach(opt => {
+    const b = document.createElement('button');
+    b.textContent = opt;
+    b.addEventListener('click', () => {
+      wrap.remove();
+      onPick(opt);
+    });
+    wrap.appendChild(b);
+  });
+  chatBody.appendChild(wrap);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+function enableInput(placeholder) {
+  chatInput.disabled = false;
+  chatSend.disabled  = false;
+  chatInput.placeholder = placeholder || 'Type your message…';
+  chatInput.focus();
+}
+function disableInput(placeholder) {
+  chatInput.disabled = true;
+  chatSend.disabled  = true;
+  chatInput.placeholder = placeholder || 'Type your message…';
+}
+
+async function startConversation() {
+  await pushTyping(700);
+  await pushMsg("Welcome to A Touch of Blessing Homes. I'm here to help — whether you're thinking about selling a property, looking for an investment opportunity, or exploring a partnership.");
+  await pushTyping(700);
+  await pushMsg("To get started, what's your <strong>first name</strong>?");
+  chatState.step = 'name';
+  enableInput('Your first name…');
+}
+
+async function handleName(text) {
+  chatState.name = text.trim();
+  await pushTyping(700);
+  await pushMsg(`Pleasure to meet you, ${escapeHtml(chatState.name)}. What brings you here today?`);
+  disableInput('Choose an option above…');
+  pushQuickReplies(
+    ['Selling a property', 'Looking to invest', 'Partnership / referral', 'Something else'],
+    async (choice) => {
+      chatState.role = choice;
+      await pushMsg(choice, 'user');
+      await pushTyping(800);
+      if (choice === 'Selling a property') {
+        await pushMsg("Understood. Could you share the property address or general neighborhood, and a quick note on its current condition?");
+      } else if (choice === 'Looking to invest') {
+        await pushMsg("Excellent. What kind of properties are you looking for — single-family, multi-family, mixed-use? And do you have a target market or zip code?");
+      } else if (choice === 'Partnership / referral') {
+        await pushMsg("Great. Tell me a little about your business and the kind of partnership you have in mind.");
+      } else {
+        await pushMsg("No problem — tell me what's on your mind and I'll point you in the right direction.");
+      }
+      chatState.step = 'property';
+      enableInput('Type a brief description…');
+    }
+  );
+}
+
+async function handleProperty(text) {
+  chatState.property = text.trim();
+  await pushTyping(900);
+  await pushMsg("Thank you — that's helpful context. To follow up properly, I'd like to send you a quick text message with next steps. May I share our SMS terms and get your consent first?");
+  disableInput();
+  await renderConsentBlock();
+}
+
+async function renderConsentBlock() {
+  await pushTyping(400);
+  const block = document.createElement('div');
+  block.className = 'consent-block';
+  block.innerHTML = `
+    <div class="consent-title">SMS Consent Disclosure</div>
+    <p>By submitting your information, you consent to receive SMS messages from <strong>A Touch of Blessing Homes Inc.</strong> at the number provided. <strong>Message &amp; data rates may apply.</strong> Message frequency varies. Reply <strong>STOP</strong> to opt out. Reply <strong>HELP</strong> for help.</p>
+    <p>View our <a href="#" data-modal="privacy">Privacy Policy</a> and <a href="#" data-modal="tos">Terms of Service</a>.</p>
+    <label class="consent-checkbox">
+      <input type="checkbox" id="consentCheck" />
+      <span>I have read and agree to receive SMS messages from A Touch of Blessing Homes Inc. on the terms above. I understand consent is not a condition of any purchase.</span>
+    </label>
+  `;
+  chatBody.appendChild(block);
+  chatBody.scrollTop = chatBody.scrollHeight;
+
+  // wire modal links inside consent block
+  block.querySelectorAll('[data-modal]').forEach(a => {
+    a.addEventListener('click', (e) => { e.preventDefault(); openModal(a.dataset.modal); });
+  });
+
+  const cb = block.querySelector('#consentCheck');
+  cb.addEventListener('change', async (e) => {
+    if (e.target.checked) {
+      chatState.consent = true;
+      cb.disabled = true;
+      await pushTyping(500);
+      await pushMsg("Thank you for confirming. Please share the <strong>mobile number</strong> you'd like us to text. We use it only to follow up on this inquiry — never sold or shared.");
+      chatState.step = 'phone';
+      enableInput('e.g. (215) 555-0123');
+    }
+  });
+
+  chatState.step = 'consent';
+}
+
+async function handlePhone(text) {
+  const phoneClean = text.replace(/\D/g, '');
+  if (phoneClean.length < 10) {
+    await pushTyping(400);
+    await pushMsg("That number looks a bit short — could you double-check and resend a 10-digit US mobile number?");
+    return;
+  }
+  chatState.phone = text.trim();
+  await pushTyping(900);
+  await pushMsg(`Got it — we'll text <strong>${escapeHtml(chatState.phone)}</strong> shortly. A team member will reach out personally within one business day.`);
+  await pushTyping(700);
+  await pushMsg("In the meantime, if you'd prefer to call, our office line is <strong>(844) 708-6824</strong> (Mon–Fri, 9a–6p ET). Anything else I can help with right now?");
+  disableInput("You're all set ✓");
+  pushQuickReplies(
+    ["I'm all set, thanks", "One more question…"],
+    async (choice) => {
+      await pushMsg(choice, 'user');
+      if (choice === "I'm all set, thanks") {
+        await pushTyping(500);
+        await pushMsg("Wonderful. Talk soon, " + escapeHtml(chatState.name) + ".");
+        await pushSystem("End of conversation · " + new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}));
+      } else {
+        await pushTyping(400);
+        await pushMsg("Of course — go ahead.");
+        enableInput('Type your question…');
+        chatState.step = 'open';
+      }
+    }
+  );
+  chatState.step = 'done';
+}
+
+async function handleOpen(text) {
+  await pushTyping(900);
+  await pushMsg("Thank you — I've noted that and a team member will address it directly when they reach out. If it's urgent, please call (844) 708-6824.");
+}
+
+function send() {
+  const text = chatInput.value.trim();
+  if (!text || chatInput.disabled) return;
+  pushMsg(escapeHtml(text), 'user');
+  chatInput.value = '';
+
+  switch (chatState.step) {
+    case 'name':     handleName(text); break;
+    case 'property': handleProperty(text); break;
+    case 'phone':    handlePhone(text); break;
+    case 'open':     handleOpen(text); break;
+  }
+}
+chatSend.addEventListener('click', send);
+chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') send(); });
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, m => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[m]));
+}
+
+/* ===========================================================
+   MODALS — privacy / tos / sms
+=========================================================== */
+const modalBackdrop = document.getElementById('modalBackdrop');
+const modalClose    = document.getElementById('modalClose');
+const modalTitle    = document.getElementById('modalTitle');
+const modalBody     = document.getElementById('modalBody');
+
+function openModal(kind) {
+  const tpl = document.getElementById('content-' + kind);
+  if (!tpl) return;
+  modalBody.innerHTML = '';
+  modalBody.appendChild(tpl.content.cloneNode(true));
+
+  const titles = {
+    privacy: 'Privacy <em>Policy</em>',
+    tos:     'Terms of <em>Service</em>',
+    sms:     'SMS Terms &amp; <em>Disclosures</em>',
+  };
+  modalTitle.innerHTML = titles[kind];
+
+  // wire up nested modal links inside body
+  modalBody.querySelectorAll('[data-modal]').forEach(a => {
+    a.addEventListener('click', (e) => { e.preventDefault(); openModal(a.dataset.modal); });
+  });
+
+  modalBackdrop.classList.add('open');
+  modalBody.scrollTop = 0;
+}
+function closeModal() { modalBackdrop.classList.remove('open'); }
+
+document.querySelectorAll('[data-modal]').forEach(a => {
+  a.addEventListener('click', (e) => { e.preventDefault(); openModal(a.dataset.modal); });
+});
+modalClose.addEventListener('click', closeModal);
+modalBackdrop.addEventListener('click', (e) => { if (e.target === modalBackdrop) closeModal(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+/* ===========================================================
+   Reveal on scroll
+=========================================================== */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      en.target.classList.add('in');
+      io.unobserve(en.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+</script>
+</body>
+</html>
